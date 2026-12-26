@@ -1,5 +1,5 @@
 # Stream-level quality checks and summaries for inertial sensor streams.
-# Thresholds: docs/analysis_plan.md.
+# Thresholds: docs/methods.md.
 
 PROTOCOL <- list(
   nominal_hz          = 20,     # nominal sampling rate
@@ -68,8 +68,7 @@ summarise_stream <- function(t_ns, x, y, z, p = PROTOCOL) {
   cnt <- tabulate(epoch, nbins = n_epochs)
   complete <- cnt >= p$epoch_min_n & cnt <= p$epoch_max_n
   n_complete <- sum(complete)
-  # Descriptive only: completeness judged against the stream's own median sampling rate.
-  # Not part of the planned validity rule; used in a post hoc sensitivity set.
+  # Completeness judged against the stream's own median sampling rate, for the alternative filter.
   if (!is.na(median_interval_ms) && median_interval_ms > 0) {
     own_expected <- p$epoch_s * 1000 / median_interval_ms
     lo_frac <- p$epoch_min_n / (p$epoch_s * p$nominal_hz)

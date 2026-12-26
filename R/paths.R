@@ -1,8 +1,6 @@
 # Shared paths and constants. All paths are relative to the project root.
 # Run every script with the project root as working directory.
 
-SEED <- 20261220L
-
 DIR_RAW        <- file.path("data", "raw")
 DIR_RAW_WISDM  <- file.path(DIR_RAW, "wisdm")
 DIR_WISDM      <- file.path("data", "derived", "wisdm")
