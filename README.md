@@ -47,13 +47,6 @@ A single conversion factor would still be misleading, because the ratio depends 
 
 The exchange of files is inferred from the recordings, and the data authors have not confirmed it. Only the raw files were checked, not the transformed features that come with the dataset. The phone models are not identified for each person, so the effect of the sampling rate cannot be separated from the effect of the phone.
 
-## Deviations from the plan
-
-The [plan](docs/analysis_plan.md) was committed together with the first results, so the commit history cannot show that it came first. The analysis differs from it as follows:
-
-- The device labels of subjects 1637 to 1640 are corrected. The planned analysis with the original labels is kept in the tables.
-- Three analyses were added after seeing the results: validity judged at each device's own sampling rate, the ratio by phone sampling rate, and the ratio per person.
-
 ## Reproduce
 
 R 4.5 with data.table, lme4, ggplot2 and digest. Step 00 downloads about 310 MB and checks the file hashes. Step 30 rebuilds the figures on this page and [`output/readme_numbers.csv`](output/readme_numbers.csv) from tracked files alone.
@@ -64,6 +57,4 @@ for step in 00_fetch_data 10_wisdm_reduce 11_wisdm_tables 12_wisdm_analysis 20_c
 done
 ```
 
-[Evidence for the exchanged files](output/tables/A8_device_swap_check.csv) · [Mixed models](output/tables/A4_mixed_model_device_effect.csv) · [Data source](data/SOURCES.md)
-
-This analysis was part of [athlete-exposure-injury](https://github.com/q-vietle/athlete-exposure-injury) until December 26, 2026. Its earlier commits are there.
+[Evidence for the exchanged files](output/tables/A8_device_swap_check.csv) · [Mixed models](output/tables/A4_mixed_model_device_effect.csv) · [Analysis plan and deviations](docs/analysis_plan.md) · [Data source](data/SOURCES.md)

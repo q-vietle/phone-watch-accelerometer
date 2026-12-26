@@ -1,15 +1,13 @@
 # Analysis plan
 
-This plan was written for two analyses in one repository. On 2026-12-26 they were separated, and this file keeps the part on the sensors. The rest is in [athlete-exposure-injury](https://github.com/q-vietle/athlete-exposure-injury/blob/main/docs/analysis_plan.md). The rules and thresholds are unchanged.
-
-Date written: 2026-12-20. The plan and the first results entered the original repository in the same commit.
+Date written: 2026-12-20. The plan was committed together with the first results, so the commit history cannot show that it came first.
 
 **What had been seen when this plan was fixed.**
 The dataset description had been read.
 No WISDM sensor file had been opened.
 No validity proportion, device difference or model estimate had been computed.
 
-Anything changed after this point is listed in the section "Deviations from the plan" in the README.
+Anything changed after this point is listed in the section "Deviations from the plan" at the end.
 
 ---
 
@@ -101,3 +99,12 @@ Report the mean change in the device coefficient relative to the S2 fit, with it
 ## Tests
 
 - Session validity on hand-made streams: a clean 180 s stream passes; streams that are too short, have dropped samples, have a long gap, run at the wrong rate, or are flat fail on the intended criterion; boundary cases at the thresholds.
+
+---
+
+## Deviations from the plan
+
+The analysis differs from the plan as follows:
+
+- The device labels of subjects 1637 to 1640 are corrected. The planned analysis with the original labels is kept in the tables.
+- Three analyses were added after seeing the results: validity judged at each device's own sampling rate, the ratio by phone sampling rate, and the ratio per person.
